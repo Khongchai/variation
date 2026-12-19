@@ -1,0 +1,17 @@
+{
+  "name": "byob-bench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "fixtures": "node fixtures.mjs",
+    "bench": "node build.mjs && node run.mjs"
+  },
+  "dependencies": {
+    "mpg123-decoder": "^1.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright": "^1.55.0"
+  }
+}
