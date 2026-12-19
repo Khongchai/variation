@@ -21,7 +21,7 @@ const CONTACTS: Contact[] = [
   {
     channel: "github",
     label: "GitHub: report an issue",
-    href: "https://github.com/Khongchai/variation-issues",
+    href: "https://github.com/Khongchai/variation",
     external: true,
     icon: <path d={GITHUB_PATH} fill="currentColor" />,
   },
