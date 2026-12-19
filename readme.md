@@ -51,12 +51,7 @@ The compiled codecs are committed (`variation/public/*.wasm` plus the JS glue in
 | `pnpm build` | Production build |
 | `pnpm lint` | ESLint |
 
-Optional environment variables:
-
-| Variable | Effect |
-| --- | --- |
-| `NEXT_PUBLIC_POSTHOG_KEY` | Enables PostHog analytics. Off when unset. |
-| `NEXT_PUBLIC_AUDIO_BUFFER_DEBUG=true` | Shows the audio buffer debug panel. |
+Set `NEXT_PUBLIC_AUDIO_BUFFER_DEBUG=true` to show the audio buffer debug panel.
 
 ## Rebuilding the codecs
 

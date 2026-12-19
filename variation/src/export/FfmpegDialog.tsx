@@ -11,13 +11,11 @@ export function FfmpegDialog({
   codecLabel,
   recipe,
   onClose,
-  onCopied,
 }: {
   open: boolean;
   codecLabel: string;
   recipe: FfmpegRecipe | null;
   onClose: () => void;
-  onCopied?: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [copied, setCopied] = useState(false);
@@ -40,7 +38,6 @@ export function FfmpegDialog({
     try {
       await navigator.clipboard.writeText(recipe.command);
       setCopied(true);
-      onCopied?.();
     } catch {
       setCopied(false);
     }

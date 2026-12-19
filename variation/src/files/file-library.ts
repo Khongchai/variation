@@ -1,4 +1,3 @@
-import { Analytics } from "@/lib/analytics";
 import { DemoAudio, DemoTrack } from "@/lib/demo-audio";
 import { ImportProgress, ImportProgressState } from "@/lib/import-progress";
 import { createPcmSourceFiles, PCMSourceFile } from "@/lib/pcm-source-file";
@@ -113,7 +112,6 @@ export class FileLibrary {
       return [];
     }
     if (!isCurrent()) return [];
-    Analytics.track("demo_picked", { name: track.name });
     const importId = PCMSourceFile.idOf(file);
     this.converting.value = this.converting.value.map((r) =>
       r.id === downloadId
@@ -154,7 +152,6 @@ export class FileLibrary {
     const fresh = incoming.filter((f) => !known.has(f.id));
     if (fresh.length === 0) return [];
     const next = [...current, ...fresh];
-    Analytics.track("files_added", { count: fresh.length, total: next.length });
     this.files.value = next;
     return fresh;
   }

@@ -1,4 +1,3 @@
-import { Analytics } from "@/lib/analytics";
 import { CodecOrchestrator } from "@/lib/codec-orchestrator";
 import { DemoTrack } from "@/lib/demo-audio";
 import { PCMSourceFile } from "@/lib/pcm-source-file";
@@ -108,7 +107,6 @@ export class VariationSession {
   public readonly play = () => {
     const orchestrator = this.orchestrator.value;
     if (!orchestrator) return;
-    Analytics.track("playback_started", { codec: this.codec.kind.value });
     void orchestrator.player.play();
   };
 
@@ -151,7 +149,7 @@ export class VariationSession {
       void orchestrator.dispose();
       return;
     }
-    this.#adopt(orchestrator, analyser, next);
+    this.#adopt(orchestrator, analyser);
   }
 
   async #switchTrack(
@@ -159,9 +157,6 @@ export class VariationSession {
     next: PCMSourceFile,
     autoplay = true,
   ) {
-    Analytics.track("track_switched", {
-      total: this.library.files.value.length,
-    });
     this.switching.value = true;
     try {
       const { orchestrator, analyser } = await this.#build(next);
@@ -172,7 +167,7 @@ export class VariationSession {
         if (autoplay) await orchestrator.player.play();
       }
       this.active.value = next;
-      this.#adopt(orchestrator, analyser, next);
+      this.#adopt(orchestrator, analyser);
       this.playing.value = orchestrator.player.isPlaying();
     } finally {
       this.switching.value = false;
@@ -195,17 +190,7 @@ export class VariationSession {
     return { orchestrator, analyser: analyser as AnalyserNode | null };
   }
 
-  #adopt(
-    orchestrator: CodecOrchestrator,
-    analyser: AnalyserNode | null,
-    source: PCMSourceFile,
-  ) {
-    Analytics.track("file_loaded", {
-      durationSeconds: orchestrator.pcmReader.info.durationInSeconds,
-      sampleRate: orchestrator.sampleRate,
-      channels: orchestrator.numChannels,
-      bytes: source.originalSize,
-    });
+  #adopt(orchestrator: CodecOrchestrator, analyser: AnalyserNode | null) {
     this.#unsubscribeOrchestrator?.();
     this.#unsubscribeOrchestrator = orchestrator.sub((e) => {
       if (e.type === "playing") this.playing.value = true;

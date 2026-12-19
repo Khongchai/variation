@@ -1,4 +1,3 @@
-import { Analytics } from "@/lib/analytics";
 import { CodecOrchestrator } from "@/lib/codec-orchestrator";
 import { AudioExporter, ExportJob, ExportPool } from "@/lib/exporter";
 import { PCMSourceFile } from "@/lib/pcm-source-file";
@@ -95,9 +94,6 @@ export class ExportControl {
       };
       return;
     }
-    Analytics.track("export_started", { codec: extension, files: jobs.length });
-    const startedAt = performance.now();
-    let failureCount = 0;
     const wasPlaying = orchestrator.player.isPlaying();
     if (wasPlaying) await orchestrator.player.pause();
     this.state.value = {
@@ -143,13 +139,6 @@ export class ExportControl {
         }
       }
     } finally {
-      failureCount = errors.size;
-      Analytics.track("export_finished", {
-        codec: extension,
-        files: jobs.length,
-        failures: failureCount,
-        seconds: (performance.now() - startedAt) / 1000,
-      });
       this.state.value = {
         rows: jobs.map((job) => ({
           file: job.file,

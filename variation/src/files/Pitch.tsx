@@ -7,12 +7,6 @@ const POINTS = [
   <p key="p4">Supports bulk export.</p>,
 ];
 
-const TRACKED_QUESTIONS = [
-  "How often is each button clicked?",
-  "Which codec is the most popular?",
-  "Is WAV export used at all?",
-];
-
 export function Pitch() {
   return (
     <section className="fl-panel w-full max-w-xl">

@@ -1,6 +1,5 @@
 "use client";
 
-import { Analytics } from "@/lib/analytics";
 import { FfmpegCommand } from "@/lib/ffmpeg-command";
 import { useState } from "react";
 import { CodecControl } from "../codec-control/codec-control";
@@ -17,10 +16,7 @@ export function FfmpegButton() {
       <button
         type="button"
         disabled={!orchestrator}
-        onClick={() => {
-          Analytics.track("ffmpeg_opened", { codec: session.codec.kind.value });
-          setOpen(true);
-        }}
+        onClick={() => setOpen(true)}
         className="fl-btn inline-flex h-7 items-center justify-center px-3 text-[12.5px] font-semibold uppercase tracking-[0.05em] text-foreground disabled:cursor-not-allowed disabled:opacity-40 max-sm:flex-1"
       >
         FFmpeg
@@ -65,7 +61,6 @@ function FfmpegRecipeDialog({
       codecLabel={CodecControl.labelOf(kind)}
       recipe={recipe}
       onClose={onClose}
-      onCopied={() => Analytics.track("ffmpeg_copied", { codec: kind })}
     />
   );
 }

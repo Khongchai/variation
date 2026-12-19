@@ -1,4 +1,3 @@
-import { Analytics } from "@/lib/analytics";
 import { CodecOrchestrator } from "@/lib/codec-orchestrator";
 import { CodecWorkerBridgeBase } from "@/lib/codec-orchestrator/audio-codec-pipeline/codec-worker-base";
 import { FlacCodecWorkerBridge } from "@/lib/codec-orchestrator/audio-codec-pipeline/flacCodecWorker/bridge";
@@ -101,32 +100,27 @@ export class CodecControl {
   }
 
   public readonly switchTo = (kind: CodecKind) => {
-    Analytics.track("codec_switched", { codec: kind });
     this.kind.value = kind;
     if (!this.#orchestrator.value) return;
     void this.#swap(() => this.#bridgeFor(kind));
   };
 
   public readonly applyMp3 = (next: LameOptions) => {
-    Analytics.settingsChanged("mp3", this.mp3.value, next);
     this.mp3.value = next;
     void this.#swap(() => Mp3CodecWorkerBridge.create(next));
   };
 
   public readonly applyOpus = (next: OpusOptions) => {
-    Analytics.settingsChanged("opus", this.opus.value, next);
     this.opus.value = next;
     void this.#swap(() => OpusCodecWorkerBridge.create(next));
   };
 
   public readonly applyWav = (next: WavOptions) => {
-    Analytics.settingsChanged("wav", this.wav.value, next);
     this.wav.value = next;
     void this.#swap(() => WavCodecWorkerBridge.create(next));
   };
 
   public readonly applyFlac = (next: FlacOptions) => {
-    Analytics.settingsChanged("flac", this.flac.value, next);
     const previous = this.flac.value;
     this.flac.value = next;
     if (
@@ -141,7 +135,6 @@ export class CodecControl {
   public readonly compareStart = () => {
     const orchestrator = this.#orchestrator.value;
     if (!orchestrator || this.applying.value) return;
-    Analytics.track("compare_held", { codec: this.kind.value });
     this.comparing.value = true;
     void this.#compareQueue.add("original", async () => {
       await orchestrator.codec.changeCodec(
