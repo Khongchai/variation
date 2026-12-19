@@ -1,0 +1,12 @@
+[submodule "codecs/lame-snap"]
+	path = codecs/lame-snap
+	url = https://github.com/Khongchai/lame-snap.git
+[submodule "codecs/opus"]
+	path = codecs/opus
+	url = https://github.com/Khongchai/opus
+[submodule "codecs/libopusenc"]
+	path = codecs/libopusenc
+	url = https://github.com/Khongchai/libopusenc
+[submodule "codecs/flac"]
+	path = codecs/flac
+	url = https://github.com/Khongchai/flac
