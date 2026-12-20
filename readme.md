@@ -78,3 +78,11 @@ The script copies the new `.wasm` and `.js` files into the app.
 ## License
 
 MIT, see [LICENSE](LICENSE). The bundled codecs keep their own licenses.
+
+# AI Disclosure
+
+So you know which part to care about.
+
+The codec orchestration design (the switching part) was mostly handcoded (99.999%!). It branched off from some design I did for SmartSoloist. orchestrator-2.png is the current design. /adr records some decisions I made while building this app.
+
+Ai was primarily used for UI and to test and help me understand how each codec work behind the scenes. Docs in /howitworks is all AI. I don't "vibecode". Everything I understand everything in my codebase. Ask me.
