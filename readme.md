@@ -1,6 +1,6 @@
 # AI Disclosure
 
-So you know which part to care about.
+I know many audiophiles are against AI. I'm leaving this disclosure here so you know which part to care about.
 
 The codec orchestration design (the switching part) was mostly handcoded (99.999%!). It branched off from some design I did for SmartSoloist. orchestrator-2.png is the current design. /adr records some decisions I made while building this app.
 
